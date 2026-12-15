@@ -1,0 +1,31 @@
+# Strategia di @ia.inpratica — cosa funziona
+
+Quaderno degli appunti aggiornato ogni domenica dall'attività settimanale.
+Serve a imparare, settimana dopo settimana, quali reel fanno più visualizzazioni.
+
+## Regole attuali (si aggiornano con i dati)
+- Mix settimanale: circa 5 reel su 7 seguono i formati/temi/ganci che finora rendono di più; 2 su 7 sono esperimenti (nuovo formato, nuovo tipo di gancio o tema diverso) per scoprire cose nuove.
+- Una regola si cambia solo con abbastanza dati (almeno 2-3 reel simili): una sola settimana non basta per concludere.
+- Metriche, in ordine di importanza per la crescita: visualizzazioni e account raggiunti; condivisioni e salvataggi (segnale forte di qualità); commenti; like.
+
+## Cosa sappiamo finora
+- Settimana 14-20 dic 2026: prima settimana, dati ancora troppo pochi per trarre conclusioni.
+  - Linea scelta: concetti avanzati dell'IA spiegati in parole semplici, con la mascotte Pix, senza voce, musica lofi originale.
+  - Il proprietario ha scartato i contenuti basilari (prompt, trucchi generici): troppo banali.
+
+## Ipotesi da verificare
+- Ganci a domanda curiosa ("Perché l'IA sbaglia a contare le lettere?") contro ganci a promessa ("Il segreto dei generatori di immagini").
+- Temi legati a strumenti famosi (ChatGPT) contro temi più astratti (embedding).
+- Reel più corti (circa 20 s) contro più lunghi (circa 28 s).
+- Orario di pubblicazione 13:10: da confrontare in futuro con la sera (19-21).
+
+## Storico reel
+| data | titolo | tipo di gancio | tema | durata | views | reach | salvati | condivisioni | commenti | like |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-14 | Benvenuto con Pix | presentazione | profilo | 20 s | | | | | | |
+| 2026-12-15 | Token: perché l'IA sbaglia a contare le lettere | domanda curiosa | come leggono i modelli | 27 s | | | | | | |
+| 2026-12-16 | ChatGPT sa cosa sta dicendo? (parola successiva) | domanda curiosa | come funzionano i LLM | 28 s | | | | | | |
+| 2026-12-17 | Perché l'IA inventa cose (allucinazioni) | domanda curiosa | limiti dell'IA | 27 s | | | | | | |
+| 2026-12-18 | Come l'IA capisce i significati (embedding) | domanda curiosa | rappresentazioni | 27 s | | | | | | |
+| 2026-12-19 | Come nasce un'immagine dal nulla (diffusione) | domanda curiosa | IA per immagini | 26 s | | | | | | |
+| 2026-12-20 | Come un chatbot conosce i tuoi documenti (RAG) | domanda curiosa | IA nelle aziende | 27 s | | | | | | |
