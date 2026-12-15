@@ -4,8 +4,7 @@
   "titolo": "Perché l'IA sbaglia a contare le lettere (i token)",
   "video": "video/token.mp4",
   "didascalia": "L'IA non legge le lettere come noi: legge «pezzi» di parole chiamati token 🧩 Per questo a volte sbaglia a contare le R!\nTu lo sapevi? Altre domande sull'IA? Scrivile nei commenti 👇\n\n#intelligenzaartificiale #token #chatgpt #comefunziona #tecnologia",
-  "pubblicato": false,
-  "storia_notte": "storie/2026-12-15-buonanotte.mp4"
+  "pubblicato": false
  },
  {
   "data": "2026-12-16",
@@ -17,8 +16,7 @@
   "storia_sera": "storie/2026-12-16-curiosita.jpg",
   "storia_mattina": "storie/2026-12-16-quiz.jpg",
   "risposta_quiz": "B",
-  "storia_merenda": "storie/2026-12-16-parola.jpg",
-  "storia_notte": "storie/2026-12-16-buonanotte.mp4"
+  "storia_merenda": "storie/2026-12-16-parola.jpg"
  },
  {
   "data": "2026-12-17",
@@ -30,8 +28,7 @@
   "storia_sera": "storie/2026-12-17-curiosita.jpg",
   "storia_mattina": "storie/2026-12-17-quiz.jpg",
   "risposta_quiz": "A",
-  "storia_merenda": "storie/2026-12-17-dietro-computer.mp4",
-  "storia_notte": "storie/2026-12-17-buonanotte.mp4"
+  "storia_merenda": "storie/2026-12-17-dietro-computer.mp4"
  },
  {
   "data": "2026-12-18",
@@ -43,8 +40,7 @@
   "storia_sera": "storie/2026-12-18-curiosita.jpg",
   "storia_mattina": "storie/2026-12-18-quiz.jpg",
   "risposta_quiz": "B",
-  "storia_merenda": "storie/2026-12-18-parola.jpg",
-  "storia_notte": "storie/2026-12-18-buonanotte.mp4"
+  "storia_merenda": "storie/2026-12-18-parola.jpg"
  },
  {
   "data": "2026-12-19",
@@ -56,8 +52,7 @@
   "storia_sera": "storie/2026-12-19-curiosita.jpg",
   "storia_mattina": "storie/2026-12-19-quiz.jpg",
   "risposta_quiz": "C",
-  "storia_merenda": "storie/2026-12-19-dietro-dj.mp4",
-  "storia_notte": "storie/2026-12-19-buonanotte.mp4"
+  "storia_merenda": "storie/2026-12-19-dietro-dj.mp4"
  },
  {
   "data": "2026-12-20",
@@ -69,7 +64,6 @@
   "storia_sera": "storie/2026-12-20-curiosita.jpg",
   "storia_mattina": "storie/2026-12-20-quiz.jpg",
   "risposta_quiz": "A",
-  "storia_merenda": "storie/2026-12-20-parola.jpg",
-  "storia_notte": "storie/2026-12-20-buonanotte.mp4"
+  "storia_merenda": "storie/2026-12-20-parola.jpg"
  }
 ]
