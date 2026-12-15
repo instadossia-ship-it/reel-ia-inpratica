@@ -61,8 +61,14 @@ def muscle_arm(x0, y0, a1, a2, ten, leg=False):
     # forearm first (behind), then upper arm
     out.append(f'<path d="{shape(FL, FR)}" fill="{ARM}" stroke="{ARM_D}" stroke-width="3" stroke-linejoin="round"/>')
     out.append(f'<path d="{shape(UL, UR)}" fill="{ARM}" stroke="{ARM_D}" stroke-width="3" stroke-linejoin="round"/>')
-    # deltoid cap
-    out.append(f'<circle cx="{x0:.1f}" cy="{y0:.1f}" r="{15 + 3*k:.1f}" fill="{ARM}" stroke="{ARM_D}" stroke-width="3"/>')
+    # deltoid: teardrop-shaped shoulder muscle wrapping the top of the upper arm (no round ball)
+    if not leg:
+        g = 1 + 0.12 * k
+        out.append(f'<g transform="translate({x0:.1f} {y0:.1f}) rotate({-a1:.1f}) scale({g:.3f})">'
+                   f'<path d="M-17 -4 C-19 -17 -6 -22 3 -21 C13 -20 20 -12 18 2 C17 13 10 27 1 34 C-7 27 -15 16 -17 -4 Z" fill="{ARM}" stroke="{ARM_D}" stroke-width="3" stroke-linejoin="round"/>'
+                   f'<path d="M-9 20 Q1 27 10 18" fill="none" stroke="{ARM_D}" stroke-width="2" stroke-linecap="round" opacity="0.6"/>'
+                   f'<path d="M-11 -8 Q-4 -16 6 -15" fill="none" stroke="{ARM_L}" stroke-width="3" stroke-linecap="round" opacity="0.85"/>'
+                   '</g>')
     # muscle separation line on the biceps + highlight
     bL = UL if sgn > 0 else UR
     mid = [(UL[i][0] * .5 + UR[i][0] * .5, UL[i][1] * .5 + UR[i][1] * .5) for i in range(5)]
