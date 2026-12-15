@@ -23,6 +23,7 @@ Serve a imparare, settimana dopo settimana, quali reel fanno più visualizzazion
 
 ## Affiliazioni (deciso il 15/12/2026)
 - Strumenti scelti: ElevenLabs (voci), PixVerse (video IA), Gamma (presentazioni). Di riserva: HeyGen.
+- Il proprietario ASPETTA a iscriversi. Ogni domenica controlla i follower: appena superano 450, scrivilo nel messaggio finale ("Sei vicino ai 500 follower: è il momento di iscriverti ad ElevenLabs, PixVerse e Gamma") e ripetilo ogni domenica finché non arrivano i link.
 - Stato: il proprietario deve ancora iscriversi e mandare i link. FINCHÉ NON CI SONO I LINK, nessun reel nomina questi strumenti e nessuna didascalia ha #adv.
 - Quando arrivano i link: al massimo 1 reel su 7 a settimana collegato a uno strumento, sempre un concetto avanzato (es. "Come fa l'IA a clonare una voce?", "Come nasce un video dal nulla?"), con "link in bio" a fine didascalia e #adv. Lo strumento è un esempio, non il centro del reel.
 
