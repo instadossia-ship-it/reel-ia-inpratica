@@ -13,6 +13,14 @@ Serve a imparare, settimana dopo settimana, quali reel fanno più visualizzazion
   - Linea scelta: concetti avanzati dell'IA spiegati in parole semplici, con la mascotte Pix, senza voce, musica lofi originale.
   - Il proprietario ha scartato i contenuti basilari (prompt, trucchi generici): troppo banali.
 
+## Tendenze esterne (ricerca web settimanale)
+- (da compilare ogni domenica: formati, ganci, durate e stili che vanno forte nei reel, con fonte e data)
+
+## Preferenze del proprietario (regole fisse)
+- Niente contenuti basilari: solo concetti avanzati spiegati semplice.
+- Mascotte Pix sempre presente; niente voce sintetica; musica lofi originale di Pix.
+- Scena finale fissa che invita a fare domande nei commenti.
+
 ## Ipotesi da verificare
 - Ganci a domanda curiosa ("Perché l'IA sbaglia a contare le lettere?") contro ganci a promessa ("Il segreto dei generatori di immagini").
 - Temi legati a strumenti famosi (ChatGPT) contro temi più astratti (embedding).
