@@ -17,7 +17,7 @@ Serve a imparare, settimana dopo settimana, quali reel fanno più visualizzazion
 - (da compilare ogni domenica: formati, ganci, durate e stili che vanno forte nei reel, con fonte e data)
 
 ## Preferenze del proprietario (regole fisse)
-- REGOLA D'ORO (15/12/2026): ogni giorno contenuti NUOVI. MAI ripetere un reel o una storia (stesso tema, stessa domanda del quiz, stessa parola del giorno, stessa curiosità, stessa scena del dietro le quinte). Prima di creare, controlla tutto calendario.json e la cartella storie/ e scarta ogni idea già usata. UNICA eccezione: se nei commenti, nei messaggi o in chat qualcuno chiede di rifare un argomento per spiegarlo meglio; in quel caso si fa una versione NUOVA (titolo, analogia e grafica diverse), mai lo stesso file ripubblicato, e lo si scrive in "Storico reel".
+- REGOLA D'ORO (15/12/2026): ogni giorno contenuti NUOVI. MAI ripetere un reel o una storia (stesso tema, stessa domanda del quiz, stessa parola del giorno, stessa curiosità, stessa scena del dietro le quinte). Prima di creare, controlla tutto calendario.json e la cartella storie/ e scarta ogni idea già usata. UNICA eccezione: se nei commenti, nei messaggi o in chat qualcuno chiede di rifare un argomento per spiegarlo meglio; in quel caso: subito nella risposta al commento/messaggio lo rispiego meglio con un'analogia diversa, e la domenica si fa una versione NUOVA e PIÙ CHIARA (titolo, analogia e grafica diverse), mai lo stesso file ripubblicato, e lo si scrive in "Storico reel".
 - Niente contenuti basilari: solo concetti avanzati spiegati semplice.
 - Mascotte Pix sempre presente; niente voce sintetica; musica lofi originale di Pix.
 - Scena finale fissa che invita a fare domande nei commenti.
