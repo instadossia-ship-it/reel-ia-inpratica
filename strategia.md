@@ -22,7 +22,7 @@ Serve a imparare, settimana dopo settimana, quali reel fanno più visualizzazion
 - Niente contenuti basilari: solo concetti avanzati spiegati semplice.
 - Mascotte Pix sempre presente; niente voce sintetica; musica lofi originale di Pix.
 - Scena finale fissa che invita a fare domande nei commenti.
-- STORIE: 4 al giorno (deciso il 15/12/2026). 09:10 quiz A/B/C sul tema del reel (risposta nel reel delle 13:10); 13:10 "nuovo reel"; 16:10 a giorni alterni "Parola IA del giorno" (immagine) e "Pix dietro le quinte" (video animato 6-8 s); 19:10 "Lo sapevi?".
+- STORIE: 5 al giorno (deciso il 15/12/2026). 09:10 quiz A/B/C sul tema del reel (risposta nel reel delle 13:10); 13:10 "nuovo reel"; 16:10 a giorni alterni "Parola IA del giorno" (immagine) e "Pix dietro le quinte" (video animato 6-8 s); 19:10 "Lo sapevi?"; 22:10 "Mito o verità?" (affermazione sull'IA, risposta la sera dopo). NIENTE "buonanotte" (scartata dal proprietario).
 - Il "dietro le quinte" deve essere OGNI VOLTA DIVERSO: scena, attività di Pix e testo nuovi (mai riusare un video già fatto). Pix deve essere MOLTO animato: braccine che si muovono, oggetti di scena, una piccola storia con imprevisto e finale (es. errore → festa). Già fatti: Pix al computer (scrive codice, ERRORE, poi FUNZIONA con coriandoli); Pix DJ in consolle (cuffie, scratch, luci, braccia in alto). Idee: Pix che fa il caffè e lo rovescia, Pix che legge una pila di articoli e ne viene sommerso, Pix alla lavagna che sceglie i temi, Pix che risponde ai commenti a raffica, Pix che fa ginnastica prima di lavorare, Pix detective che controlla i fatti con la lente, Pix che gioca ai videogiochi in pausa, Pix in videochiamata con un robot.
 
 ## Affiliazioni (deciso il 15/12/2026)
