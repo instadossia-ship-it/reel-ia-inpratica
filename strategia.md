@@ -21,6 +21,11 @@ Serve a imparare, settimana dopo settimana, quali reel fanno più visualizzazion
 - Mascotte Pix sempre presente; niente voce sintetica; musica lofi originale di Pix.
 - Scena finale fissa che invita a fare domande nei commenti.
 
+## Affiliazioni (deciso il 15/12/2026)
+- Strumenti scelti: ElevenLabs (voci), PixVerse (video IA), Gamma (presentazioni). Di riserva: HeyGen.
+- Stato: il proprietario deve ancora iscriversi e mandare i link. FINCHÉ NON CI SONO I LINK, nessun reel nomina questi strumenti e nessuna didascalia ha #adv.
+- Quando arrivano i link: al massimo 1 reel su 7 a settimana collegato a uno strumento, sempre un concetto avanzato (es. "Come fa l'IA a clonare una voce?", "Come nasce un video dal nulla?"), con "link in bio" a fine didascalia e #adv. Lo strumento è un esempio, non il centro del reel.
+
 ## Ipotesi da verificare
 - Ganci a domanda curiosa ("Perché l'IA sbaglia a contare le lettere?") contro ganci a promessa ("Il segreto dei generatori di immagini").
 - Temi legati a strumenti famosi (ChatGPT) contro temi più astratti (embedding).
