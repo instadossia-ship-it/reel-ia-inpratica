@@ -37,7 +37,8 @@
   "storia_merenda": "storie/2026-12-17-dietro-computer.mp4",
   "storia_notte": "storie/2026-12-17-mito.jpg",
   "mito_risposta": "VERITÀ",
-  "mito_perche": "Si chiama «allucinazione»: il testo suona giusto ma non è verificato."
+  "mito_perche": "Si chiama «allucinazione»: il testo suona giusto ma non è verificato.",
+  "video_tiktok": "video_tiktok/allucinazioni.mp4"
  },
  {
   "data": "2026-12-18",
@@ -52,7 +53,8 @@
   "storia_merenda": "storie/2026-12-18-parola.jpg",
   "storia_notte": "storie/2026-12-18-mito.jpg",
   "mito_risposta": "VERITÀ",
-  "mito_perche": "Nella sua mappa dei significati, parole simili stanno vicine."
+  "mito_perche": "Nella sua mappa dei significati, parole simili stanno vicine.",
+  "video_tiktok": "video_tiktok/embedding.mp4"
  },
  {
   "data": "2026-12-19",
@@ -67,7 +69,8 @@
   "storia_merenda": "storie/2026-12-19-dietro-dj.mp4",
   "storia_notte": "storie/2026-12-19-mito.jpg",
   "mito_risposta": "MITO",
-  "mito_perche": "Nascono da rumore casuale, ripulito passo dopo passo."
+  "mito_perche": "Nascono da rumore casuale, ripulito passo dopo passo.",
+  "video_tiktok": "video_tiktok/diffusione.mp4"
  },
  {
   "data": "2026-12-20",
@@ -82,6 +85,7 @@
   "storia_merenda": "storie/2026-12-20-parola.jpg",
   "storia_notte": "storie/2026-12-20-mito.jpg",
   "mito_risposta": "MITO",
-  "mito_perche": "Anche i modelli più grandi possono sbagliare: va sempre controllato."
+  "mito_perche": "Anche i modelli più grandi possono sbagliare: va sempre controllato.",
+  "video_tiktok": "video_tiktok/rag.mp4"
  }
 ]
