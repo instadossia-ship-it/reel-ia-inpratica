@@ -12,9 +12,19 @@ Serve a imparare, settimana dopo settimana, quali reel fanno più visualizzazion
 - Settimana 14-20 dic 2026: prima settimana, dati ancora troppo pochi per trarre conclusioni.
   - Linea scelta: concetti avanzati dell'IA spiegati in parole semplici, con la mascotte Pix, senza voce, musica lofi originale.
   - Il proprietario ha scartato i contenuti basilari (prompt, trucchi generici): troppo banali.
+- Analisi del 20/12/2026 (numeri Windsor letti il 20/12 verso le 18:45; il piano di prova di Windsor legge solo gli ultimi 30 giorni):
+  - Il profilo ha 3 follower: quasi tutta la portata arriva da NON follower, cioè dai suggerimenti di Instagram.
+  - Migliori finora: «Token: perché l'IA sbaglia a contare le lettere» 58 views / 48 account (5 giorni); «ChatGPT sa cosa sta dicendo?» 32 / 24 (4 giorni); «RAG» 27 / 22 in sole ~6 ore (partenza più veloce della settimana). Peggiori: «Allucinazioni» 12 / 6 e «Benvenuto con Pix» 10 / 7.
+  - Zero like e zero condivisioni su tutti e 7 i reel; 1 solo salvataggio (diffusione); 2 commenti (RAG, uno è la nostra risposta). Segnali di qualità ancora assenti: è il punto da migliorare.
+  - Tutti i reel usavano il gancio «domanda curiosa» e durate 26-28 s: per ora non si può dire nulla su ganci o durate (nessun confronto possibile). Per questo dalla settimana del 21/12 si testano ganci e durate diversi.
+  - Spunto (non ancora conclusione, 2 reel su 6): i due reel con più views partivano da un comportamento che tutti hanno visto (ChatGPT che sbaglia a contare le lettere; ChatGPT che scrive parola per parola). Ma «Allucinazioni», simile, è andato male: serve più dati.
 
 ## Tendenze esterne (ricerca web settimanale)
-- (da compilare ogni domenica: formati, ganci, durate e stili che vanno forte nei reel, con fonte e data)
+- 20/12/2026 — I segnali principali dei Reel restano tempo di visione/completamento, like rispetto agli account raggiunti e INVII in DM rispetto agli account raggiunti (confermati da Mosseri a gen. 2025); chi guarda decide nei primi ~3 secondi, quindi movimento o testo a schermo già nel primo mezzo secondo. Fonte: SocialPilot, «Instagram Reels Algorithm», 18/12/2026 (blog di marketing). Per noi: titolo del gancio visibile da subito e una frase che invogli a mandare il reel a un amico.
+- 20/12/2026 — Dal 2/12/2026 i reel con IA REALISTICA senza etichetta perdono le raccomandazioni; Instagram penalizza anche i contenuti ricopiati. Fonte: SocialPilot, 18/12/2026. Per noi: Pix è un'animazione disegnata, non realistica; restare originali (mai ripubblicare roba altrui).
+- 20/12/2026 — Secondo Meta (conti del 3° trim. 2026, citati da SocialPilot) quasi il 45% dei reel raccomandati ha meno di un giorno: le prime 24 ore contano molto. Ipotesi: un reel che parte lento difficilmente recupera.
+- 20/12/2026 — Testo a schermo: aiuta chi guarda senza audio e aiuta Instagram a capire di cosa parla il reel (SocialPilot, 18/12/2026). Noi lo facciamo già: confermato come scelta giusta.
+- 20/12/2026 — Per i creator educativi: gancio nei primi 3 s, valore subito dopo, invito finale; formati che funzionano: «mito o verità», spiegazioni, dietro le quinte; durata consigliata 30-60 s. Fonte: FluxNote, 1/5/2026 (blog di un'azienda che vende uno strumento video: fonte di parte, da trattare con cautela).
 
 ## Preferenze del proprietario (regole fisse)
 - REGOLA D'ORO (15/12/2026): ogni giorno contenuti NUOVI. MAI ripetere un reel o una storia (stesso tema, stessa domanda del quiz, stessa parola del giorno, stessa curiosità, stessa scena del dietro le quinte). Prima di creare, controlla tutto calendario.json e la cartella storie/ e scarta ogni idea già usata. UNICA eccezione: un argomento già fatto si può riprendere solo se qualcuno lo chiede nei commenti, nei messaggi o in chat, e sempre come reel NUOVO (titolo, esempio e grafica diversi), mai lo stesso file.
@@ -30,7 +40,8 @@ Serve a imparare, settimana dopo settimana, quali reel fanno più visualizzazion
 - Mascotte Pix sempre presente; niente voce sintetica; musica lofi originale di Pix.
 - Scena finale fissa che invita a fare domande nei commenti.
 - STORIE: 5 al giorno (deciso il 15/12/2026). 09:10 quiz A/B/C sul tema del reel (risposta nel reel delle 13:10); 13:10 "nuovo reel"; 16:10 a giorni alterni "Parola IA del giorno" (immagine) e "Pix dietro le quinte" (video animato 6-8 s); 19:10 "Lo sapevi?"; 22:10 "Mito o verità?" (affermazione sull'IA, risposta la sera dopo). NIENTE "buonanotte" (scartata dal proprietario).
-- Il "dietro le quinte" deve essere OGNI VOLTA DIVERSO: scena, attività di Pix e testo nuovi (mai riusare un video già fatto). Pix deve essere MOLTO animato: braccine che si muovono, oggetti di scena, una piccola storia con imprevisto e finale (es. errore → festa). Già fatti: Pix al computer (scrive codice, ERRORE, poi FUNZIONA con coriandoli); Pix DJ in consolle (cuffie, scratch, luci, braccia in alto). Idee: Pix che fa il caffè e lo rovescia, Pix che legge una pila di articoli e ne viene sommerso, Pix alla lavagna che sceglie i temi, Pix che risponde ai commenti a raffica, Pix che fa ginnastica prima di lavorare, Pix detective che controlla i fatti con la lente, Pix che gioca ai videogiochi in pausa, Pix in videochiamata con un robot.
+- Il "dietro le quinte" deve essere OGNI VOLTA DIVERSO: scena, attività di Pix e testo nuovi (mai riusare un video già fatto). Pix deve essere MOLTO animato: braccine che si muovono, oggetti di scena, una piccola storia con imprevisto e finale (es. errore → festa). Già fatti: Pix al computer (scrive codice, ERRORE, poi FUNZIONA con coriandoli); Pix DJ in consolle (cuffie, scratch, luci, braccia in alto); Pix fa il caffè, lo rovescia, pulisce e brinda (22/12); Pix addobba l'albero di Natale, cade una pallina, mette la stella (24/12); Pix detective con cappello e lente trova un numero sbagliato e timbra VERIFICATO (26/12). Idee: Pix che legge una pila di articoli e ne viene sommerso, Pix alla lavagna che sceglie i temi, Pix che risponde ai commenti a raffica, Pix che fa ginnastica prima di lavorare, Pix che gioca ai videogiochi in pausa, Pix in videochiamata con un robot, Pix che annaffia una piantina di dati, Pix che fa il montaggio del reel con le forbici, Pix che festeggia il Capodanno con i fuochi.
+- PAROLE DEL GIORNO già usate (non ripeterle): Temperatura, Contesto, Fine-tuning, Parametri, Classificatore, Apprendimento per rinforzo, Funzione obiettivo.
 
 ## Affiliazioni (deciso il 15/12/2026)
 - Strumenti scelti: ElevenLabs (voci), PixVerse (video IA), Gamma (presentazioni). Di riserva: HeyGen.
@@ -39,18 +50,29 @@ Serve a imparare, settimana dopo settimana, quali reel fanno più visualizzazion
 - Quando arrivano i link: al massimo 1 reel su 7 a settimana collegato a uno strumento, sempre un concetto avanzato (es. "Come fa l'IA a clonare una voce?", "Come nasce un video dal nulla?"), con "link in bio" a fine didascalia e #adv. Lo strumento è un esempio, non il centro del reel.
 
 ## Ipotesi da verificare
-- Ganci a domanda curiosa ("Perché l'IA sbaglia a contare le lettere?") contro ganci a promessa ("Il segreto dei generatori di immagini").
-- Temi legati a strumenti famosi (ChatGPT) contro temi più astratti (embedding).
-- Reel più corti (circa 20 s) contro più lunghi (circa 28 s).
+- [IN TEST lun 21/12] Gancio «aggancio a una novità» (Mistral 5 Flash appena uscito) contro la solita «domanda curiosa»: confrontare views/reach a 3 giorni con la media dei reel a domanda curiosa della stessa settimana.
+- [IN TEST sab 26/12] Gancio «Lo sapevi che…» + reel corto (22 s, 3 scene) contro i soliti ~30 s con domanda curiosa: guardare views e soprattutto completamento/condivisioni.
+- Temi su un comportamento che tutti hanno visto fare all'IA (contare le lettere, darti ragione) contro temi più astratti: da verificare col reel sulla piaggeria (24/12) e quelli dopo.
+- Temi «storia vera sorprendente» (AlphaGo Zero, la barca di CoastRunners, il Golden Gate Claude) contro spiegazioni di un meccanismo: nuova linea di questa settimana, da confrontare con la settimana 14-20/12.
+- Periodo di feste (24-26/12): reach probabilmente diversa dal solito, non trarre conclusioni solo da quei giorni.
 - Orario di pubblicazione 13:10: da confrontare in futuro con la sera (19-21).
 
 ## Storico reel
 | data | titolo | tipo di gancio | tema | durata | views | reach | salvati | condivisioni | commenti | like |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-14 | Benvenuto con Pix | presentazione | profilo | 20 s | | | | | | |
-| 2026-12-15 | Token: perché l'IA sbaglia a contare le lettere | domanda curiosa | come leggono i modelli | 27 s | | | | | | |
-| 2026-12-16 | ChatGPT sa cosa sta dicendo? (parola successiva) | domanda curiosa | come funzionano i LLM | 28 s | | | | | | |
-| 2026-12-17 | Perché l'IA inventa cose (allucinazioni) | domanda curiosa | limiti dell'IA | 27 s | | | | | | |
-| 2026-12-18 | Come l'IA capisce i significati (embedding) | domanda curiosa | rappresentazioni | 27 s | | | | | | |
-| 2026-12-19 | Come nasce un'immagine dal nulla (diffusione) | domanda curiosa | IA per immagini | 26 s | | | | | | |
-| 2026-12-20 | Come un chatbot conosce i tuoi documenti (RAG) | domanda curiosa | IA nelle aziende | 27 s | | | | | | |
+| 2026-12-14 | Benvenuto con Pix | presentazione | profilo | 20 s | 10 | 7 | 0 | 0 | 0 | 0 |
+| 2026-12-15 | Token: perché l'IA sbaglia a contare le lettere | domanda curiosa | come leggono i modelli | 27 s | 58 | 48 | 0 | 0 | 0 | 0 |
+| 2026-12-16 | ChatGPT sa cosa sta dicendo? (parola successiva) | domanda curiosa | come funzionano i LLM | 28 s | 32 | 24 | 0 | 0 | 0 | 0 |
+| 2026-12-17 | Perché l'IA inventa cose (allucinazioni) | domanda curiosa | limiti dell'IA | 27 s | 12 | 6 | 0 | 0 | 0 | 0 |
+| 2026-12-18 | Come l'IA capisce i significati (embedding) | domanda curiosa | rappresentazioni | 27 s | 20 | 16 | 0 | 0 | 0 | 0 |
+| 2026-12-19 | Come nasce un'immagine dal nulla (diffusione) | domanda curiosa | IA per immagini | 26 s | 18 | 14 | 1 | 0 | 0 | 0 |
+| 2026-12-20 | Come un chatbot conosce i tuoi documenti (RAG) | domanda curiosa | IA nelle aziende | 27 s | 27 | 22 | 0 | 0 | 2 | 0 | (dopo ~6 ore)
+| 2026-12-21 | L'IA che accende solo una parte di sé (mixture of experts) | aggancio a una novità — ESPERIMENTO (testa: novità vs domanda curiosa) | architetture dei modelli | 30 s | | | | | | |
+| 2026-12-22 | Si può toccare un'idea dentro un'IA? (interpretabilità, Golden Gate Claude) | domanda curiosa | scoperte di ricerca | 30 s | | | | | | |
+| 2026-12-23 | Come un adesivo inganna l'IA (attacchi avversari) | domanda curiosa | sicurezza / visione | 30 s | | | | | | |
+| 2026-12-24 | Perché l'IA ti dà sempre ragione? (piaggeria) | domanda curiosa | comportamento dei chatbot | 30 s | | | | | | |
+| 2026-12-25 | L'IA che ha imparato giocando da sola (self-play, AlphaGo Zero) | domanda curiosa | storia vera | 30 s | | | | | | |
+| 2026-12-26 | L'IA che capisce all'improvviso (grokking) | «lo sapevi che» — ESPERIMENTO (testa: gancio «lo sapevi» + durata corta 22 s) | scoperte di ricerca | 22 s | | | | | | |
+| 2026-12-27 | Quando l'IA trova la scorciatoia (reward hacking) | domanda curiosa | storia vera | 29 s | | | | | | |
+
+Numeri dei reel fino al 20/12 letti il 20/12/2026 verso le 18:45. Settimana 21-27/12: nessun reel promesso nei commenti o nei messaggi (controllato il 20/12).
