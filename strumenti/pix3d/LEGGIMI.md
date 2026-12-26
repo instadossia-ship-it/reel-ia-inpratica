@@ -11,6 +11,12 @@ Pix 3D è già renderizzato in `libreria/`. Ogni settimana **non serve Blender**
 - `tubo.c`: braccia. `fuochi.c`: fuochi d'artificio (particelle con gravità, resistenza dell'aria e scie).
 - `libreria.py`, `piatti.py`, `scene.py`: servono solo per creare nuovi sfondi, cappelli o oggetti con Blender (`pip install bpy`), per esempio `LIB3D=/percorso python3 libreria.py piatto <nome>`; poi convertire in .webp e copiare in `libreria/`.
 
+## Il modo più rapido
+- **Reel:** `regia.py`, classe `Reel`: si descrivono scene, testi, disegni dello schermo e tracce di Pix; tagli, testi, pillola del quiz, finale e suoni di base li mette lei. Copiare `reel_2027_01_02.py` o `reel_2027_01_03.py` e cambiare contenuto, gesti e percorso. Comandi: `--controlla` (cerca scatti nelle pose), `--prev t1 t2…` (anteprime in /tmp/k/r3d.jpg: creare la cartella), `--doppio INSTAGRAM.mp4 TIKTOK.mp4`.
+- **Storie ferme:** `storie3d.py` (quiz, nuovo_reel, parola, curiosita, mito); esempio `storie_2027_01.py`. Cambiare stanza, espressione e gesto ogni volta.
+- **Storie animate:** esempi `storia_palestra.py` (oggetto tenuto in mano, caduta con rimbalzi, polvere) e `storia_buongiorno.py` (luce che cambia).
+- In calendario.json aggiungere anche `mito_affermazione`, così la storia del giorno dopo può citarla.
+
 ## Funzioni principali
 - `pix(f, t, x=, terra=1560, s=, alto=, yaw=, sq=, tilt=, espr=, ap=, look=, dx=, sx=, dito_dx=, dito_sx=, cappello=, oggetto=)`. `s=1` = 480 px di altezza.
 - Espressioni: neutro felice ride sorpreso stupito curioso dubbio occhiolino furbo paura orgoglio imbarazzo concentrato strizza triste stelle chiusi. `viso([(t, nome), ...], t)` le alterna con un battito di ciglia e aggiunge battiti spontanei.

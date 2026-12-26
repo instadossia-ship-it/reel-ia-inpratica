@@ -71,12 +71,26 @@ def sparacoriandoli():
         bpy.ops.mesh.primitive_torus_add(major_radius=r, minor_radius=t, location=(0, 0, z), major_segments=96); bpy.context.object.data.materials.append(pink); bpy.ops.object.shade_smooth()
     c = camera((0, -11.5, .5), (0, 0, .5)); c.data.type = 'ORTHO'; c.data.ortho_scale = 1.2; fast(64); render(f"{OUT}/popper.png", 360, 360, 64)
 
+def bilanciere():
+    """sprite del bilanciere: centro al centro dell'immagine 1240x300, 1 unita' = 200 px"""
+    s = reset(); lights(); stanza_invisibile(); s.render.film_transparent = True
+    acc = mat("acc", srgb("#C9CFDA"), rough=.28, metal=.9); ros = mat("ros", srgb("#FF5A6E"), rough=.4, coat=.5); blu = mat("blu", srgb("#4C8DFF"), rough=.4, coat=.5)
+    def cil(x, r, h, m):
+        bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=h, location=(x, 0, 0), rotation=(0, math.radians(90), 0), vertices=96); o = bpy.context.object; o.data.materials.append(m)
+        b = o.modifiers.new("b", 'BEVEL'); b.width = min(.06, h * .3); b.segments = 4; bpy.ops.object.shade_auto_smooth()
+    cil(0, .065, 5.7, acc)
+    for l in (-1, 1): cil(l * 2.12, .60, .26, ros); cil(l * 2.42, .46, .22, blu); cil(l * 2.62, .13, .12, acc)
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and o.visible_camera: o.location.z += 2.25
+    c = camera((0, -11.5, 2.75), (0, 0, 2.25)); c.data.type = 'ORTHO'; c.data.ortho_scale = 6.2; fast(64); render(f"{OUT}/bilanciere.png", 1240, 300, 64)
+
 if __name__ == "__main__":
     k = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
     if k == "corpo": giri("pix")
     elif k == "cappello": giri("hat")
     elif k == "matcap": matcap()
     elif k == "popper": sparacoriandoli()
+    elif k == "bilanciere": bilanciere()
     elif k == "piatto":
         from piatti import piatto
         piatto(sys.argv[2], OUT)

@@ -249,7 +249,7 @@ def pix(f, t, x, terra, s=1., alto=0., yaw=0., sq=1., tilt=0., espr="felice", ap
         shd = np.array([lato * 1.25, -.02, 1.55]); hd = mano(hd, lato); L = np.linalg.norm(hd - shd); g = max(.0, .95 - .45 * L)
         dav = dolce((-hd[1] - .45) / .5)      # quanto la mano e' davanti al corpo
         # il gomito esce di lato e in basso; se la mano e' davanti al corpo il braccio gira intorno, non lo attraversa
-        mid = (shd + hd) / 2 + np.array([lato * (.24 + .4 * g), -.12 - .75 * dav * dolce((1.5 - abs(hd[0])) / .5) - 1.15 * dav * dolce(.5 - hd[0] * lato), -.12 - .3 * g]); P = _bez([shd, shd * .35 + mid * .65, hd * .35 + mid * .65, hd], NB)
+        mid = (shd + hd) / 2 + np.array([lato * (.24 + .4 * g + .62 * dav * dolce((1.5 - abs(hd[0])) / .5)), -.12 - .75 * dav * dolce((1.5 - abs(hd[0])) / .5) - 1.15 * dav * dolce(.5 - hd[0] * lato), -.12 - .3 * g]); P = _bez([shd, shd * .35 + mid * .65, hd * .35 + mid * .65, hd], NB)
         q, z = scr(P); im = np.zeros((hR, wR, 4), np.uint8); r3 = np.linspace(.115, .125, NB); yy = (P @ Rz.T)[:, 1]
         mc = matcap(); pp = lambda v: v.ctypes.data_as(ctypes.c_void_p)
         def call(a): a = np.ascontiguousarray(a, np.float32); _tubo(pp(im), wR, hR, pp(a), len(a), pp(mc), pp(Dp))
