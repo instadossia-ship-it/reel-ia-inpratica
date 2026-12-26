@@ -1,0 +1,32 @@
+# Pix 3D: come si fanno reel e storie (dal 1° gennaio 2027)
+
+Pix 3D è già renderizzato in `libreria/`. Ogni settimana **non serve Blender**: `montaggio.py` compone un reel di 30 s, versione Instagram e versione TikTok insieme, in circa 7-13 minuti (`--doppio`, funzione `esporta_doppio`). Con 2 processori si possono fare 2 reel in parallelo. Lanciare i rendering in sottofondo: durano più di 10 minuti.
+
+## Preparazione
+`pip install --break-system-packages cairocffi opencv-python-headless pillow numpy`. Servono anche `gcc` e `ffmpeg`.
+
+## File
+- `montaggio.py`: il motore. `reel_2027_01_01.py`: reel di esempio completo, da copiare come base. `storia_mezzanotte.py`: storia animata con un oggetto in mano (richiede `bpy`).
+- `libreria/pix/`: corpo senza braccia e senza faccia, da -60 a +60 gradi. `libreria/hat/`: cappellino da festa. `libreria/plates/`: sfondi 1080x1920 con il rettangolo dello schermo (`.json`). `matcap.png`: materiale di braccia e mani.
+- `tubo.c`: braccia. `fuochi.c`: fuochi d'artificio (particelle con gravità, resistenza dell'aria e scie).
+- `libreria.py`, `piatti.py`, `scene.py`: servono solo per creare nuovi sfondi, cappelli o oggetti con Blender (`pip install bpy`), per esempio `LIB3D=/percorso python3 libreria.py piatto <nome>`; poi convertire in .webp e copiare in `libreria/`.
+
+## Funzioni principali
+- `pix(f, t, x=, terra=1560, s=, alto=, yaw=, sq=, tilt=, espr=, ap=, look=, dx=, sx=, dito_dx=, dito_sx=, cappello=, oggetto=)`. `s=1` = 480 px di altezza.
+- Espressioni: neutro felice ride sorpreso stupito curioso dubbio occhiolino furbo paura orgoglio imbarazzo concentrato strizza triste stelle chiusi. `viso([(t, nome), ...], t)` le alterna con un battito di ciglia e aggiunge battiti spontanei.
+- Mani (`MANI`): giu su aperte fianco mento bocca testa petto spalle avanti lato guancia occhi, oppure un punto 3D. `punta((x, terra, s), (px, py), lato, yaw)` dà mano e direzione del dito per INDICARE un punto.
+- `traccia([(t, valore, durata), ...], t)`: movimento con accelerazione e frenata, senza scatti. `salto(t, [(t0, altezza, durata)])`: anticipazione, parabola, atterraggio.
+- `scena(nome, img)`: sfondo + schermo (img BGR 896x550). Sfondi: `studio_viola`, `studio_blu` (schermo per gli schemi), `finestra_notte`, `finestra_tramonto` (finestra).
+- `testo`, `pillola`, `barra`, `coriandoli`, `fuochi`, `illumina`, `riflesso`, `Suoni`, `esporta`, `anteprima`.
+
+## Regole di regia (richieste dal proprietario)
+- MOLTE espressioni: almeno 8 diverse per reel, adatte al momento. Pix si gira, guarda e INDICA ciò che compare, reagisce, cambia posto. Cambiare gesti e percorso da un reel all'altro.
+- Lo schema animato sta sullo schermo in alto; Pix gli sta sotto, di lato (x circa 250 o 815, `s` circa 0,88) e non copre le scritte. `yaw` entro ±25 quando la faccia deve leggersi bene (fino a ±36 mentre cammina).
+- Una mano non attraversa mai il corpo né copre la faccia per sbaglio: evitare i gesti con il braccio che passa davanti alla visiera.
+- Disposizione: pillola del quiz y 108, barra y 248, etichetta 266, titolo 308 (corpo 78, due righe, parola chiave tra *asterischi* = lime), frase 494 (corpo 36), firma 1712. Con la finestra: titolo e frase entro y 540.
+- Scena finale fissa: "Hai una domanda / *sull'IA?*" + "Scrivila nei commenti: ti rispondo io!".
+- Versione TikTok: `--doppio` la crea insieme all'altra; da sola con `--tiktok` (senza pillola del quiz, firma @ia.in.pratica).
+- TUTTO REALISTICO: mai effetti finti o piatti. Fuochi, neve, coriandoli, fumo e liquidi con fisica vera e luce che si riflette nella stanza. Niente oggetti fermi sopra le scritte.
+- Prima di consegnare: fogli numerati di TUTTI i fotogrammi, aperti uno per uno, più ingrandimenti dei punti in cui le mani toccano il corpo o tengono oggetti.
+- Mai far "saltare" Pix da un lato all'altro nella stessa stanza: o cammina, o si cambia ambiente con la sfocatura (`CAMBI`).
+- Feste: cappellino o decorazioni nella scena; nuovi accessori con Blender partendo da `cappello` in `libreria.py`.

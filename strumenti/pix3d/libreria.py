@@ -62,11 +62,21 @@ def matcap():
     c = camera((0, -11.5, 2.25), (0, 0, 2.25)); c.data.type = 'ORTHO'; c.data.ortho_scale = 2.0; fast(96)
     render(f"{OUT}/matcap.png", 256, 256, 96)
 
+def sparacoriandoli():
+    """sprite del party popper, dritto: base in basso al centro, 1 unita' = 300 px"""
+    s = reset(); lights(); stanza_invisibile(); s.render.film_transparent = True
+    gold = mat("gold", srgb("#FFC83C"), rough=.3, metal=.6); pink = mat("pink", srgb("#FF5A8A"), rough=.35, coat=.5)
+    bpy.ops.mesh.primitive_cone_add(vertices=96, radius1=.08, radius2=.24, depth=.9, location=(0, 0, .45)); bpy.context.object.data.materials.append(gold); bpy.ops.object.shade_auto_smooth()
+    for z, r, t in ((.28, .135, .032), (.55, .18, .035), (.9, .24, .034)):
+        bpy.ops.mesh.primitive_torus_add(major_radius=r, minor_radius=t, location=(0, 0, z), major_segments=96); bpy.context.object.data.materials.append(pink); bpy.ops.object.shade_smooth()
+    c = camera((0, -11.5, .5), (0, 0, .5)); c.data.type = 'ORTHO'; c.data.ortho_scale = 1.2; fast(64); render(f"{OUT}/popper.png", 360, 360, 64)
+
 if __name__ == "__main__":
     k = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
     if k == "corpo": giri("pix")
     elif k == "cappello": giri("hat")
     elif k == "matcap": matcap()
+    elif k == "popper": sparacoriandoli()
     elif k == "piatto":
         from piatti import piatto
         piatto(sys.argv[2], OUT)
