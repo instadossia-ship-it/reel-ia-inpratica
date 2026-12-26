@@ -415,7 +415,7 @@ class Suoni:
 def esporta(fotogramma, dur, out, suoni=None, musica=True, inizio_musica=0, vol=.55, da=0, a=None):
     n0, n1 = int(da * FPS), int(round((a or dur) * FPS)); wav = f"/tmp/sfx_{os.getpid()}.wav"; (suoni or Suoni(dur)).salva(wav); os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-ss", str(da + inizio_musica), "-i", f"{REPO}/musica/pix-lofi.mp3", "-ss", str(da), "-i", wav,
-           "-filter_complex", f"[1:a]volume={vol if musica else 0},afade=t=in:d=0.15,afade=t=out:st={(n1-n0)/FPS-1.2}:d=1.2[m];[m][2:a]amix=inputs=2:normalize=0,alimiter=limit=0.89[a]", "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+           "-filter_complex", f"[1:a]volume={vol if musica else 0},afade=t=in:d=0.15,afade=t=out:st={max(0, (n1-n0)/FPS-1.2)}:d=1.2[m];[m][2:a]amix=inputs=2:normalize=0,alimiter=limit=0.89[a]", "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-t", f"{(n1-n0)/FPS}", "-movflags", "+faststart", out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for i in range(n0, n1): p.stdin.write(fotogramma(i / FPS).tobytes())
