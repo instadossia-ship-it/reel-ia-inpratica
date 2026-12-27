@@ -13,6 +13,7 @@ Pix 3D è già renderizzato in `libreria/`. Ogni settimana **non serve Blender**
 
 ## Il modo più rapido
 - **Reel:** `regia.py`, classe `Reel`: si descrivono scene, testi, disegni dello schermo e tracce di Pix; tagli, testi, pillola del quiz, finale e suoni di base li mette lei. Copiare `reel_2027_01_02.py` o `reel_2027_01_03.py` e cambiare contenuto, gesti e percorso. Comandi: `--controlla` (cerca scatti nelle pose), `--prev t1 t2…` (anteprime in /tmp/k/r3d.jpg: creare la cartella), `--doppio INSTAGRAM.mp4 TIKTOK.mp4`.
+- **Commenta PIX:** a ogni reel Instagram finito aggiungere la pillola finale con `commenta_pix.py` (regola in strategia.md); mai alla versione TikTok.
 - **Storie ferme:** `storie3d.py` (quiz, nuovo_reel, parola, curiosita, mito); esempio `storie_2027_01.py`. Cambiare stanza, espressione e gesto ogni volta.
 - **Storie animate:** esempi `storia_palestra.py` (oggetto tenuto in mano, caduta con rimbalzi, polvere) e `storia_buongiorno.py` (luce che cambia).
 - In calendario.json aggiungere anche `mito_affermazione`, così la storia del giorno dopo può citarla.
