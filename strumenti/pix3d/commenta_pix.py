@@ -1,4 +1,4 @@
-"""Aggiunge la pillola «Commenta PIX» alla scena finale di un reel INSTAGRAM (mai su TikTok: li' il servizio non c'e').
+"""Aggiunge la pillola «Commenta PIX» alla scena finale di un reel.
 uso: python3 commenta_pix.py ENTRA.mp4 ESCE.mp4 SECONDO_INIZIO Y_PILLOLA [2d]
 3D: Y=556 (sopra la cornice della finestra), SECONDO = inizio della scena finale + 1.0; 2D: Y=372"""
 import sys, os, math, subprocess, cairocffi as cairo

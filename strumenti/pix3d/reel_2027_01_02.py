@@ -1,5 +1,5 @@
 """Reel del 2 gennaio 2027: l'IA che capisce di essere sotto esame. Fonte: Needham e altri, arXiv 2505.23836 (2025).
-uso: --prev t... | --controlla | --doppio INSTAGRAM.mp4 TIKTOK.mp4"""
+uso: --prev t... | --controlla | --esporta OUT.mp4"""
 from regia import *
 S = [0, 4.0, 10.6, 17.2, 22.8, 27.0, 30.4]
 r = random.Random(12)

@@ -44,16 +44,16 @@ class Reel:
             d = .13
             if abs(t - c_) < d: q = abs(t - c_) / d; f = cv2.convertScaleAbs(cv2.blur(f, (int(150 * (1 - q)) | 1, 1)), alpha=1, beta=46 * (1 - q))
         return f
-    def testi(R, f, t, TT=False):
+    def testi(R, f, t):
         i, S, n = R.i(t), R.S, len(R.S) - 2
         if i == 0: testo(f, R.T[0], 300 if len(R.T[0]) < 3 else 236, R.gn, t, -.2, S[1] - .08)
         elif i < n:
             et, ti, fr = R.T[i]; a1 = S[i + 1] - .02; barra(f, 248, n - 1, i - 1, prog(t, S[i], S[i + 1] - S[i]))
             testo(f, [et], 266, 32, t, S[i] + .05, a1, 900, LIME); testo(f, ti, 308, 78 if max(font(78).getlength(r.replace("*", "")) for r in ti) < 960 else 68, t, S[i] + .15, a1); testo(f, [fr], 494, 36, t, S[i] + .8, a1, 700, "#E4E6F4")
             q, l, r = R.quiz
-            if S[i] <= q < S[i + 1] and not TT: pillola(f, "RISPOSTA DEL QUIZ: " + l, 108, 40, t, q, a1); testo(f, [r], 186, 36, t, q + .2, a1, 800)
+            if S[i] <= q < S[i + 1]: pillola(f, "RISPOSTA DEL QUIZ: " + l, 108, 40, t, q, a1); testo(f, [r], 186, 36, t, q + .2, a1, 800)
         else: testo(f, ["Hai una domanda", "*sull'IA?*"], 212, 106, t, S[n] + .05); testo(f, ["Scrivila nei commenti: ti rispondo io!"], 470, 46, t, S[n] + .65, 1e9, 800, "#F0F1FA")
-        testo(f, ["@ia.in.pratica" if TT else "@ia.inpratica"], 1712, 40, max(t, 1), 0, 1e9, 800, "#D9DBEA"); return f
+        testo(f, ["@ia.inpratica"], 1712, 40, max(t, 1), 0, 1e9, 800, "#D9DBEA"); return f
     def fotogramma(R, t): return R.testi(R.base(t), t)
     def suoni(R):
         s = Suoni(R.DUR)
@@ -77,7 +77,7 @@ class Reel:
         a = sys.argv[1:]
         if a[0] == "--prev": anteprima(R.fotogramma, [float(x) for x in a[1:]], "/tmp/k/r3d.jpg")
         elif a[0] == "--controlla": R.controlla()
-        elif a[0] == "--doppio": esporta_doppio(R.base, R.testi, R.DUR, a[1], a[2], R.suoni())
+        elif a[0] == "--esporta": esporta(R.fotogramma, R.DUR, a[1], R.suoni())
 
 # ---------- disegni comuni per gli schermi (896x550) ----------
 CW, CH = 896, 550

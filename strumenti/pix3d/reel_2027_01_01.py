@@ -1,8 +1,8 @@
 """Reel del 1 gennaio 2027 (primo in 3D): la linea del tempo dentro un'IA. Fonte: Gurnee e Tegmark, MIT, arXiv 2310.02207 (ICLR 2024).
-uso: reel_2027_01_01.py OUT.mp4 [--tiktok] | --prev t1 t2 ... | --parte da a OUT.mp4 | --doppio INSTAGRAM.mp4 TIKTOK.mp4"""
+uso: reel_2027_01_01.py OUT.mp4 | --prev t1 t2 ... | --parte da a OUT.mp4"""
 import sys
 from montaggio import *
-TT = "--tiktok" in sys.argv; FIRMA = "@ia.in.pratica" if TT else "@ia.inpratica"
+FIRMA = "@ia.inpratica"
 DUR = 30.4
 S = [0, 4.1, 10.6, 17.6, 22.6, 27.0, DUR]        # inizio delle scene
 CW, CH = 896, 550                                  # schermo
@@ -128,8 +128,7 @@ def base(t):
         if abs(t - c) < d:
             k = abs(t - c) / d; b = int(150 * (1 - k)) | 1; f = cv2.blur(f, (b, 1)); f = cv2.convertScaleAbs(f, alpha=1, beta=46 * (1 - k))
     return f
-def testi(f, t, TT=TT):
-    FIRMA = "@ia.in.pratica" if TT else "@ia.inpratica"
+def testi(f, t):
     if t < S[1]:
         pillola(f, "BUON 2027!", 196, 40, t, .0, S[1] - .1, "#FF5A8A", BIANCO)
         testo(f, ["Dentro un'IA c'è una", "*linea del tempo*"], 292, 92, t, -.2, S[1] - .1)
@@ -141,7 +140,7 @@ def testi(f, t, TT=TT):
              4: ("PERCHÉ TI INTERESSA", ["Per indovinare le parole,", "*si fa un'idea del mondo*"], ["non è coscienza: sono schemi nascosti nei numeri"])}[i]
         a0 = S[i] + (.25 if i == 2 else 0); a1 = S[i + 1] - .02
         testo(f, [T[0]], 266, 32, t, S[i] + .05, a1, 900, LIME); testo(f, T[1], 308, 78, t, a0 + .15, a1); testo(f, T[2], 494, 36, t, a0 + (.75 if i != 2 else 1.0), a1, 700, "#E4E6F4")
-        if i == 2 and not TT: pillola(f, "RISPOSTA DEL QUIZ: B", 108, 40, t, 12.6, a1); testo(f, ["Una linea del tempo"], 186, 36, t, 12.8, a1, 800)
+        if i == 2: pillola(f, "RISPOSTA DEL QUIZ: B", 108, 40, t, 12.6, a1); testo(f, ["Una linea del tempo"], 186, 36, t, 12.8, a1, 800)
     else:
         testo(f, ["Hai una domanda", "*sull'IA?*"], 212, 106, t, S[5] + .05); testo(f, ["Scrivila nei commenti: ti rispondo io!"], 470, 46, t, S[5] + .65, 1e9, 800, "#F0F1FA")
     testo(f, [FIRMA], 1712, 40, max(t, 1), 0, 1e9, 800, "#D9DBEA")
@@ -169,6 +168,5 @@ def suoni():
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "--prev": anteprima(fotogramma, [float(x) for x in a[1:]], "/tmp/k/r3d.jpg")
-    elif a[0] == "--doppio": esporta_doppio(base, testi, DUR, a[1], a[2], suoni())      # Instagram e TikTok in un solo passaggio
     elif a[0] == "--parte": esporta(fotogramma, DUR, a[3], suoni(), da=float(a[1]), a=float(a[2]))
     else: esporta(fotogramma, DUR, a[0], suoni())

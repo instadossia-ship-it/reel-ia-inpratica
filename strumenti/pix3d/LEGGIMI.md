@@ -1,6 +1,6 @@
 # Pix 3D: come si fanno reel e storie (dal 1° gennaio 2027)
 
-Pix 3D è già renderizzato in `libreria/`. Ogni settimana **non serve Blender**: `montaggio.py` compone un reel di 30 s, versione Instagram e versione TikTok insieme, in circa 7-13 minuti (`--doppio`, funzione `esporta_doppio`). Con 2 processori si possono fare 2 reel in parallelo. Lanciare i rendering in sottofondo: durano più di 10 minuti.
+Pix 3D è già renderizzato in `libreria/`. Ogni settimana **non serve Blender**: `montaggio.py` compone un reel di 30 s in circa 7-13 minuti (`--esporta OUT.mp4`). Con 2 processori si possono fare 2 reel in parallelo. Lanciare i rendering in sottofondo: durano più di 10 minuti.
 
 ## Preparazione
 `pip install --break-system-packages cairocffi opencv-python-headless pillow numpy`. Servono anche `gcc` e `ffmpeg`.
@@ -12,8 +12,8 @@ Pix 3D è già renderizzato in `libreria/`. Ogni settimana **non serve Blender**
 - `libreria.py`, `piatti.py`, `scene.py`: servono solo per creare nuovi sfondi, cappelli o oggetti con Blender (`pip install bpy`), per esempio `LIB3D=/percorso python3 libreria.py piatto <nome>`; poi convertire in .webp e copiare in `libreria/`.
 
 ## Il modo più rapido
-- **Reel:** `regia.py`, classe `Reel`: si descrivono scene, testi, disegni dello schermo e tracce di Pix; tagli, testi, pillola del quiz, finale e suoni di base li mette lei. Copiare `reel_2027_01_02.py` o `reel_2027_01_03.py` e cambiare contenuto, gesti e percorso. Comandi: `--controlla` (cerca scatti nelle pose), `--prev t1 t2…` (anteprime in /tmp/k/r3d.jpg: creare la cartella), `--doppio INSTAGRAM.mp4 TIKTOK.mp4`.
-- **Commenta PIX:** a ogni reel Instagram finito aggiungere la pillola finale con `commenta_pix.py` (regola in strategia.md); mai alla versione TikTok.
+- **Reel:** `regia.py`, classe `Reel`: si descrivono scene, testi, disegni dello schermo e tracce di Pix; tagli, testi, pillola del quiz, finale e suoni di base li mette lei. Copiare `reel_2027_01_02.py` o `reel_2027_01_03.py` e cambiare contenuto, gesti e percorso. Comandi: `--controlla` (cerca scatti nelle pose), `--prev t1 t2…` (anteprime in /tmp/k/r3d.jpg: creare la cartella), `--esporta OUT.mp4`.
+- **Commenta PIX:** a ogni reel Instagram finito aggiungere la pillola finale con `commenta_pix.py` (regola in strategia.md).
 - **Storie ferme:** `storie3d.py` (quiz, nuovo_reel, parola, curiosita, mito); esempio `storie_2027_01.py`. Cambiare stanza, espressione e gesto ogni volta.
 - **Storie animate:** esempi `storia_palestra.py` (oggetto tenuto in mano, caduta con rimbalzi, polvere) e `storia_buongiorno.py` (luce che cambia).
 - In calendario.json aggiungere anche `mito_affermazione`, così la storia del giorno dopo può citarla.
@@ -32,7 +32,6 @@ Pix 3D è già renderizzato in `libreria/`. Ogni settimana **non serve Blender**
 - Una mano non attraversa mai il corpo né copre la faccia per sbaglio: evitare i gesti con il braccio che passa davanti alla visiera.
 - Disposizione: pillola del quiz y 108, barra y 248, etichetta 266, titolo 308 (corpo 78, due righe, parola chiave tra *asterischi* = lime), frase 494 (corpo 36), firma 1712. Con la finestra: titolo e frase entro y 540.
 - Scena finale fissa: "Hai una domanda / *sull'IA?*" + "Scrivila nei commenti: ti rispondo io!".
-- Versione TikTok: `--doppio` la crea insieme all'altra; da sola con `--tiktok` (senza pillola del quiz, firma @ia.in.pratica).
 - TUTTO REALISTICO: mai effetti finti o piatti. Fuochi, neve, coriandoli, fumo e liquidi con fisica vera e luce che si riflette nella stanza. Niente oggetti fermi sopra le scritte.
 - Prima di consegnare: fogli numerati di TUTTI i fotogrammi, aperti uno per uno, più ingrandimenti dei punti in cui le mani toccano il corpo o tengono oggetti.
 - Mai far "saltare" Pix da un lato all'altro nella stessa stanza: o cammina, o si cambia ambiente con la sfocatura (`CAMBI`).

@@ -1,5 +1,5 @@
 """Reel del 3 gennaio 2027: l'apprendimento subliminale (i gufi e i numeri). Fonte: Cloud e altri, arXiv 2507.14805 (2025).
-uso: --prev t... | --controlla | --doppio INSTAGRAM.mp4 TIKTOK.mp4"""
+uso: --prev t... | --controlla | --esporta OUT.mp4"""
 from regia import *
 from montaggio import _notte
 S = [0, 4.2, 10.4, 17.4, 23.4, 27.4, 30.7]

@@ -420,12 +420,5 @@ def esporta(fotogramma, dur, out, suoni=None, musica=True, inizio_musica=0, vol=
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for i in range(n0, n1): p.stdin.write(fotogramma(i / FPS).tobytes())
     p.stdin.close(); assert p.wait() == 0
-def esporta_doppio(base, testi, dur, out_ig, out_tt, suoni=None, **k):
-    """versione Instagram e versione TikTok insieme: la scena si calcola una volta sola, cambiano solo i testi"""
-    tmp = out_tt + ".video.mp4"; os.makedirs(os.path.dirname(os.path.abspath(out_tt)), exist_ok=True)
-    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
-    def fot(t): b = base(t); p.stdin.write(testi(b.copy(), t, True).tobytes()); return testi(b, t, False)
-    esporta(fot, dur, out_ig, suoni, **k); p.stdin.close(); assert p.wait() == 0
-    subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-i", out_ig, "-map", "0:v", "-map", "1:a", "-c", "copy", "-movflags", "+faststart", out_tt]); os.remove(tmp)
 def anteprima(fotogramma, tempi, out, w=360): 
     im = [cv2.resize(fotogramma(t), (w, w * 16 // 9), interpolation=cv2.INTER_AREA) for t in tempi]; n = min(6, len(im)); im += [np.zeros_like(im[0])] * (-len(im) % n); cv2.imwrite(out, np.vstack([np.hstack(im[i:i + n]) for i in range(0, len(im), n)]))
