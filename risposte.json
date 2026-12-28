@@ -1,16 +1,17 @@
 {
-  "nota": "Registro delle risposte date dall'account. Prima di rispondere a un commento o messaggio controlla qui: se il suo id c'è già, NON rispondere.",
-  "commenti": {
-    "17870911110678760": "2026-12-20 13:16 grazie (michael__danna, Parole sante)",
-    "18609992722068685": "2026-12-27 08:18 risposta data (domanda su IA che ci dà ragione)",
-    "18108082886376575": "2026-12-28 08:17 risposta data (grazie, reward hacking)",
-    "17916578871598100": "2026-12-28 14:18 risposta data (grazie, parole preferite)",
-    "18138522832843061": "2026-12-28 14:18 risposta data (grazie, reward hacking)",
-    "18003063912029136": "2026-12-28 21:19 risposta data (grazie, reward hacking)"
-  },
-  "messaggi": {
-    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDQyMjQ3NDYyMjg4OjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI2MDkxNDA0MTcyMDMxNDg2ODozMzE3MjY3MjI3MzM4NzMxMTEyOTA4NTU5MTcyOTIwOTM0NAZDZD": "2026-12-26 risposta data su richiesta del proprietario",
-    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDQyMjQ3NDYyMjg4OjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTY5MjkxNTMyNDAyODQ4NTozMzE3NTY2MjYwMjk4MDkyMTQ0NDg5NTkxNTA1MjYzMDAxNgZDZD": "2026-12-28 12:16 segnalato (messaggio senza testo)",
-    "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDQyMjQ3NDYyMjg4OjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTY5MjkxNTMyNDAyODQ4NTozMzE3NTkyNTc2MDc5ODgwODc4NjAzMzQwNTM4NjAzMTEwNAZDZD": "2026-12-28 16:18 segnalato (messaggio senza testo)"
-  }
+ "nota": "Registro delle risposte date dall'account. Prima di rispondere a un commento o messaggio controlla qui: se il suo id c'è già, NON rispondere.",
+ "commenti": {
+  "17870911110678760": "2026-12-20 13:16 grazie (michael__danna, Parole sante)",
+  "18609992722068685": "2026-12-27 08:18 risposta data (domanda su IA che ci dà ragione)",
+  "18108082886376575": "2026-12-28 08:17 risposta data (grazie, reward hacking)",
+  "17916578871598100": "2026-12-28 14:18 risposta data (grazie, parole preferite)",
+  "18138522832843061": "2026-12-28 14:18 risposta data (grazie, reward hacking)",
+  "18003063912029136": "2026-12-28 21:19 risposta data (grazie, reward hacking)"
+ },
+ "messaggi": {
+  "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDQyMjQ3NDYyMjg4OjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI2MDkxNDA0MTcyMDMxNDg2ODozMzE3MjY3MjI3MzM4NzMxMTEyOTA4NTU5MTcyOTIwOTM0NAZDZD": "2026-12-26 risposta data su richiesta del proprietario",
+  "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDQyMjQ3NDYyMjg4OjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTY5MjkxNTMyNDAyODQ4NTozMzE3NTY2MjYwMjk4MDkyMTQ0NDg5NTkxNTA1MjYzMDAxNgZDZD": "2026-12-28 12:16 segnalato (messaggio senza testo)",
+  "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDQyMjQ3NDYyMjg4OjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTY5MjkxNTMyNDAyODQ4NTozMzE3NTkyNTc2MDc5ODgwODc4NjAzMzQwNTM4NjAzMTEwNAZDZD": "2026-12-28 16:18 segnalato (messaggio senza testo)",
+  "aWdfZAG1faXRlbToxOklHTWVzc2FnZAUlEOjE3ODQxNDQyMjQ3NDYyMjg4OjM0MDI4MjM2Njg0MTcxMDMwMTI0NDI1OTY5MjkxNTMyNDAyODQ4NTozMzE3NjI3MzkyNzE1MjA1ODc4MDg5ODUwMDQ1NjQ4MDc2OAZDZD": "2026-12-28 22:01 risposta data su richiesta del proprietario"
+ }
 }
