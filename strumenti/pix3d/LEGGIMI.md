@@ -36,3 +36,8 @@ Pix 3D è già renderizzato in `libreria/`. Ogni settimana **non serve Blender**
 - Prima di consegnare: fogli numerati di TUTTI i fotogrammi, aperti uno per uno, più ingrandimenti dei punti in cui le mani toccano il corpo o tengono oggetti.
 - Mai far "saltare" Pix da un lato all'altro nella stessa stanza: o cammina, o si cambia ambiente con la sfocatura (`CAMBI`).
 - Feste: cappellino o decorazioni nella scena; nuovi accessori con Blender partendo da `cappello` in `libreria.py`.
+
+## Scenette con due personaggi
+- `ladro.py`: Gino il ladro (`ladro(f, t, ...)`, espressioni, torcia, pompon) e `scrivania`. Angolazioni pronte: tutte.
+- `reel_ladro.py`: esempio completo di scenetta: battute nella tabella `B`, fumetti, inquadrature `CAM`, buio con torcia. Esportazione in circa 8 minuti: `python3 esporta_diviso.py reel_ladro OUT.mp4`, poi `commenta_pix.py`.
+- Niente lampi ripetuti quando si accende la luce; una mano non copre mai la faccia di Gino (usare "su", non "IND").

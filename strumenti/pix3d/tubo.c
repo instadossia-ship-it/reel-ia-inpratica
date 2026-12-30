@@ -3,7 +3,9 @@
 // p = x,y,raggio(px),profondita',raggio(3D) per punto; D = profondita' del corpo: cio' che sta dietro o dentro non si disegna
 // catena di capsule con raggio variabile, ombreggiata con una matcap 256x256 BGR; uscita BGRA premoltiplicata
 void tubo(unsigned char*out,int w,int h,const float*p,int n,const unsigned char*mc,const float*D){
- for(int y=0;y<h;y++)for(int x=0;x<w;x++){
+ float ax=1e9,ay=1e9,cx=-1e9,cy=-1e9;for(int i=0;i<n;i++){const float*a=p+5*i;ax=fminf(ax,a[0]-a[2]);ay=fminf(ay,a[1]-a[2]);cx=fmaxf(cx,a[0]+a[2]);cy=fmaxf(cy,a[1]+a[2]);}
+ int X0=fmaxf(0,ax-2),Y0=fmaxf(0,ay-2),X1=fminf(w,cx+3),Y1=fminf(h,cy+3);   // solo il riquadro che serve
+ for(int y=Y0;y<Y1;y++)for(int x=X0;x<X1;x++){
   float bd=1e9,bx=0,by=0,br=1,dep=0;
   for(int i=0;i<n-1;i++){const float*a=p+5*i,*b=a+5;float vx=b[0]-a[0],vy=b[1]-a[1],L=vx*vx+vy*vy+1e-6f;
    float t=((x-a[0])*vx+(y-a[1])*vy)/L;t=t<0?0:t>1?1:t;float dx=x-a[0]-t*vx,dy=y-a[1]-t*vy,r=a[2]+t*(b[2]-a[2]);
