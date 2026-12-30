@@ -177,11 +177,12 @@ GR = [(0, "PRESA"), (1.70, "sacco", .4), g_("shh", "sussurro", .3, .15), g_("ser
 def _gesto(G, t, risolvi):
     h = traccia([(q[0], risolvi(q[1])) + tuple(q[2:]) for q in G], t); return h, [q for q in G if q[0] <= t + 1e-9][-1]
 BERS = lambda t: (92 + 590, 605 + 300) if t < T["temi"] else (92 + 430, 605 + 400)
+YK = 1.      # la versione in prima persona lo abbassa: Pix guarda dritto
 SALTI_P = [(T["urlo"] + .10, 95, .32)]
 SALTI_L = [(T["urlo"] + .06, 150, .40), (T["colleghi"] + 1.25, 70, .32), (T["muto"] + .04, 34, .22), (T["seguo"] + 1.1, 42, .28), (FIN + .35, 60, .32)]
 def posa_pix(t):
     alto, sq = salto(t, SALTI_P); pk = parlato(t, "P")
-    yaw = traccia([(0, 0), (T["shh"] + .5, 24, .5), (T["avvio"], 6, .3), (T["decide"], 22, .3), (T["numeri"], 12, .3), (T["anchio"], 26, .3), (T["porta"], 22, .3), (FIN, 4, .25)], t)
+    yaw = traccia([(0, 0), (T["shh"] + .5, 24, .5), (T["avvio"], 6, .3), (T["decide"], 22, .3), (T["numeri"], 12, .3), (T["anchio"], 26, .3), (T["porta"], 22, .3), (FIN, 4, .25)], t) * YK
     typ = lambda l: np.array([l * (.42 + .10 * math.sin(t * 9 + l) * (t > T["pix"])), -1.28, 1.10 + .09 * max(0, math.sin(t * 21 + 1.7 * l)) * (t > T["pix"])]); ind, dito = punta((PX, TER, SP), BERS(t), 1, yaw)
     def ris(l):
         def r(v): return typ(l) if v == "TYP" else ind if v == "IND" else np.array([l * 1.9 + .22 * math.sin(t * 10), -.4, 2.75]) if v == "SAL" else np.array([l * 1.25, -1.2, 1.08]) if v == "FIAN" else np.array([l * 2.2, -.5, 2.0]) if v == "LAT" else mano(v, l)
@@ -296,7 +297,6 @@ def suoni():
     for i, b in enumerate(B):
         if b[1] in "PL" and b[2]:
             s.pop(T0[i] + .04, .06, 520 if b[1] == "P" else 330)
-    for f0, g in ((880, .10), (430, .12)): u = s._t(1.1); vib = f0 * (1 + .25 * np.sin(np.pi * np.minimum(1, u / .5)) + .03 * np.sin(48 * u)); y = np.sin(2 * np.pi * np.cumsum(vib) / SR); s._add(T["urlo"] + .05, (y + .4 * np.tanh(3 * y)) * np.minimum(1, u * 30) * np.minimum(1, (1.1 - u) * 5), g)
     for t0, h, d in SALTI_P + SALTI_L: s.tonfo(t0 + d, min(.32, .12 + h / 900))
     s.pop(T["io1"] + .12, .16, 700); s.pop(T["io2"] + .1, .18, 760); s.campana(T["io2"] + .15, g=.05); s.campana(T["io3"] + .3, g=.08); s.tic(T["avvio"] + .85, .2, 1100); s.campana(T["seguo"] + 1.1, g=.07); s.campana(FIN + .1, (1047, 1319, 1568, 2093), .07); return s
 VOL = f"'if(between(t,{MUTO[0]},{MUTO[1]}),0,0.5)*(0.25+0.75*min(1,max(0,(t-{T['urlo']}+0.2)*3)))':eval=frame"
