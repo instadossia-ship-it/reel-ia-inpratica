@@ -154,6 +154,11 @@ def punta(da, verso, lato, yaw=0., lung=1.75):
     return np.array([c * w[0] + n * w[1], -n * w[0] + c * w[1], w[2]]), d
 
 def faccia_forme(e, t, lx, lz, ap):
+    import viso as _v
+    if isinstance(e, dict): return _v.forme(e, t, lx, lz)
+    if e in _v.VISI: return _v.forme(dict(v=_v.VISI[e], batti=ap, scatto=(0, 0), parla=None), t, lx, lz)
+    return faccia_nome(e, t, lx, lz, ap)
+def faccia_nome(e, t, lx, lz, ap):
     """forme della faccia: (tipo, punti (x,z), spessore, colore). ap = apertura occhi 0-1"""
     F = []; EY, MO = "#EAF9FF", LIME; X = .34; Z = 2.03
     lin = lambda pts, w=.095, c=EY: F.append(("l", pts, w, c)); pie = lambda pts, c: F.append(("f", pts, 0, c))
@@ -222,6 +227,14 @@ def faccia_forme(e, t, lx, lz, ap):
 ESPRESSIONI = "neutro felice ride sorpreso stupito curioso dubbio occhiolino furbo paura orgoglio imbarazzo concentrato strizza triste stelle chiusi".split()
 
 def viso(espr, t, seme=1):
+    """viso vivo di Pix (vedi viso.py): restituisce (stato, apertura) da passare a pix(espr=, ap=)"""
+    import viso as _v
+    if any(n == "stelle" for _, n in espr):       # gli occhi a stella non si possono sfumare: si entra ed esce con un battito
+        k = max([i for i, e in enumerate(sorted(espr, key=lambda q: q[0])) if e[0] <= t] or [0]); E_ = sorted(espr, key=lambda q: q[0])
+        if E_[k][1] == "stelle" or (k + 1 < len(E_) and E_[k + 1][1] == "stelle" and E_[k + 1][0] - t < .1): return viso_nome(espr, t, seme)
+        return _v.viso([(a, "stupito" if n == "stelle" else n) for a, n in espr], t, seme)
+    return _v.viso(espr, t, seme)
+def viso_nome(espr, t, seme=1):
     """espr = [(t, nome)]; restituisce (nome, apertura): i cambi passano da un battito di ciglia, piu' battiti spontanei"""
     cur = [e for e in espr if e[0] <= t][-1][1] if espr[0][0] <= t else espr[0][1]; ap = 1.
     for a, _ in espr[1:]: ap = min(ap, abs(t - a) / .08 if abs(t - a) < .08 else 1)

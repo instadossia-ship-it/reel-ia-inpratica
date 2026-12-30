@@ -44,3 +44,9 @@ Pix 3D è già renderizzato in `libreria/`. Ogni settimana **non serve Blender**
 - Niente lampi ripetuti quando si accende la luce; una mano non copre mai la faccia di Gino (usare "su", non "IND").
 - Prima persona: `reel_ladro_pov.py` (sguardo in `VISTE`, mani in `MANI_`, palpebre in `BATTITI`), oggetti in `libreria/pov/` creati con `pov_oggetti.py`. Il primo fotogramma non deve mai essere nero.
 - Niente urla registrate nell'audio (al proprietario non piacciono): basta la scritta.
+
+## Viso vivo di Pix e mani vere (30/12/2026, richiesta del proprietario per TUTTI i reel)
+- `viso.py`: le espressioni sfumano una nell'altra, battiti di ciglia naturali, sguardo che si muove. `viso(tappe, t)` e `pix(espr=...)` lo usano gia' da soli: i reel fatti con `regia.py` lo hanno senza cambiare nulla. Espressioni nuove: commosso, sollievo, deciso, attento.
+- Per far parlare Pix con la bocca che segue le lettere: `stato["parla"] = bocca_testo(secondi, battuta)`. Almeno 5-6 espressioni diverse per reel, ognuna legata a cio' che si dice.
+- `mani3d.py`: mani guantate realistiche (modello MIT, Copyright (c) 2019 Amazon), pose in `libreria/pov2/`. `finestra3d.py`, `ante_dentro.py`: finestra che si apre. Esempio: `reel_ladro2.py` (pillola: inizio 70.2, Y 556).
+- Dialoghi: ogni battuta deve nascere da quella prima.

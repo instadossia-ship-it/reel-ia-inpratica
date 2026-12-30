@@ -94,7 +94,7 @@ def base(t):
         if u < 0 and tor: mettimano(f, "torcia", tor[0], tor[1], .80, tor[2], 1, lum)
         elif 0 <= u < .85: mettimano(f, "torcia_sola", 790 - 260 * u, 1330 - 1750 * u + 2900 * u * u, .72 * (1 - .25 * u), 20 - 620 * u, 1, lum)      # la torcia gli vola via
     finestra(f, t); mani(f, t, lum); mascherina(f, t); return f
-_sf2 = {}
+_sf2 = {}; SU = ("domani", "io1", "io2", "io3", "decide", "numeri")
 def fumetto(f, t):
     i = qui(t); nome, chi, righe, d = B[i][:4]
     if not righe: return
@@ -108,7 +108,7 @@ def fumetto(f, t):
             tx = blocco(righe, n, 900, SCURO, "#5A2BD6" if P_ else "#D9381E", ombra=False); w, h = tx.shape[1] + 50, tx.shape[0] + 16; m = 60; S, c = tela(w + 2 * m, h + 2 * m + 60); tp = m + w / 2 + (0 if P_ else 60); rett(c, m, m, w, h, 54); y_ = m + h; c.move_to(tp - 34, y_ - 4); c.line_to(tp + 14, y_ + 56); c.line_to(tp + 34, y_ - 4); c.close_path(); c.set_source_rgb(*rgb(LIME if P_ else "#FFF4EC")); c.fill(); im = arr(S).copy(); o = np.zeros_like(im); o[..., 3] = cv2.convertScaleAbs(cv2.GaussianBlur(np.roll(im[..., 3], 12, 0), (0, 0), 16), alpha=.5); sopra4(o, im); M.sopra4_at(o, tx, m + 25, m + 8); _sf2[k] = (o, w, h, m, tp)
         im, w, h, m, tp = _sf2[k]; s = .55 + .45 * back(prog(t, a, .26), 1.9); al = prog(t, a, .07) * (1 - prog(t, T0[i + 1] - .07, .07)); dx = 0
         if nome == "urlo": s *= 1 + .025 * math.sin(t * 50) * math.exp(-2 * (t - a)); dx = 7 * math.sin(t * 63) * math.exp(-1.5 * (t - a))
-        y1 = (470 if nome in ("domani", "io1", "io2", "io3", "decide", "numeri") else 560) if P_ else 1612; b = scala(im, s); sopra(f, b, 540 - w / 2 - m + tp * (1 - s) + dx, y1 - h - m + (h + m + 50) * (1 - s), al)
+        y1 = (470 if nome in SU else 560) if P_ else 1612; b = scala(im, s); sopra(f, b, 540 - w / 2 - m + tp * (1 - s) + dx, y1 - h - m + (h + m + 50) * (1 - s), al)
 def fotogramma(t):
     f = base(t); n = B[qui(t)][0]
     if n == "fine": f = L.testi(buio_in_alto(f, 640, .55) or f, t); palpebre(f, t); return f
