@@ -295,8 +295,6 @@ def suoni():
         for j in range(3): s.tic(.2 + k * .31 + j * .035, .012, 4300)
     for i, b in enumerate(B):
         if b[1] in "PL" and b[2]:
-            for k in range(max(2, sum(len(q) for q in b[2]) // 3)):
-                f0 = (760 + 260 * r.random()) if b[1] == "P" else (210 + 90 * r.random()); u = s._t(.075); g = .03 if b[0] == "shh" else .075; s._add(T0[i] + .14 + k * .1, (np.sin(2 * np.pi * f0 * (1 + .6 * u) * u) + .4 * np.sin(4 * np.pi * f0 * u)) * np.sin(np.pi * u / .075) ** 1.2, g)
             s.pop(T0[i] + .04, .06, 520 if b[1] == "P" else 330)
     for f0, g in ((880, .10), (430, .12)): u = s._t(1.1); vib = f0 * (1 + .25 * np.sin(np.pi * np.minimum(1, u / .5)) + .03 * np.sin(48 * u)); y = np.sin(2 * np.pi * np.cumsum(vib) / SR); s._add(T["urlo"] + .05, (y + .4 * np.tanh(3 * y)) * np.minimum(1, u * 30) * np.minimum(1, (1.1 - u) * 5), g)
     for t0, h, d in SALTI_P + SALTI_L: s.tonfo(t0 + d, min(.32, .12 + h / 900))

@@ -40,4 +40,5 @@ Pix 3D è già renderizzato in `libreria/`. Ogni settimana **non serve Blender**
 ## Scenette con due personaggi
 - `ladro.py`: Gino il ladro (`ladro(f, t, ...)`, espressioni, torcia, pompon) e `scrivania`. Angolazioni pronte: tutte.
 - `reel_ladro.py`: esempio completo di scenetta: battute nella tabella `B`, fumetti, inquadrature `CAM`, buio con torcia. Esportazione in circa 8 minuti: `python3 esporta_diviso.py reel_ladro OUT.mp4`, poi `commenta_pix.py`.
+- Niente vocine o versetti quando i personaggi parlano (al proprietario non piacciono): solo musica ed effetti.
 - Niente lampi ripetuti quando si accende la luce; una mano non copre mai la faccia di Gino (usare "su", non "IND").
