@@ -101,7 +101,7 @@ def fumetto(f, t):
     a = T0[i] + .05
     for P_ in ([True, False] if chi == "Z" else [chi == "P"]):
         n = 118 if len(righe) == 1 and len(righe[0]) < 14 else 76 if len(righe) < 3 else 66
-        if nome == "urlo": n = 150
+        if nome == "urlo": n = 150 if len(righe[0]) < 12 else 126
         if max(len(r) for r in righe) > 22: n = 68
         k = (i, P_)
         if k not in _sf2:

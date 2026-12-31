@@ -5,7 +5,7 @@ import reel_ladro as L, reel_ladro_pov as Q, viso as VV
 from reel_ladro import *
 from regia import *
 from ladro import scrivania
-B = [("gancio", "G", None, 5.9), ("piano", "F", ["Piano piano…", "*dormono tutti*"], 2.4), ("calza", "F", ["La calza la lascio", "*qui, al buio…*"], 2.2), ("ancora", "P", ["Ancora tu,", "*Gino?!*"], 1.7), ("urlo", "F", ["Santa", "*scopa!*"], 1.6), ("quale", "F", ["Ma quale Gino!", "*Sono la Befana*"], 2.2),
+B = [("gancio", "G", None, 5.9), ("piano", "F", ["Piano piano…", "*dormono tutti*"], 2.4), ("calza", "F", ["La calza la lascio", "*qui, al buio…*"], 2.2), ("ancora", "P", ["Ancora tu,", "*Gino?!*"], 1.7), ("urlo", "F", ["*Santa scopa!*"], 1.6), ("quale", "F", ["Ma quale Gino!", "*Sono la Befana*"], 2.2),
  ("scusa", "P", ["Oh, scusa! L'altra", "notte *c'era un ladro*"], 2.6), ("sveglio", "F", ["E tu perché", "*non dormi?*"], 1.7), ("ia", "P", ["Sono Pix, un'IA:", "*non dormo mai*"], 2.3), ("bravo", "F", ["Allora dimmi:", "*sei stato bravo?*"], 2.1), ("persone", "P", ["Quello lo dicono", "*le persone*"], 2.0), ("come", "F", ["E come fanno?"], 1.3),
  ("due", "P", ["Un'IA che impara", "scrive *due risposte…*"], 2.8), ("sceglie", "P", ["…e una persona", "*sceglie la migliore*"], 2.6), ("dolci", "F", ["Come me:", "*dolci o carbone!*"], 2.2), ("impara", "P", ["Esatto! Un'IA impara", "*anche così*"], 3.0), ("sbagli", "F", ["Quindi tu non", "*sbagli più?*"], 1.8), ("magari", "P", ["Magari! Ogni tanto", "*sbaglio ancora*"], 2.4),
  ("tieni", "F", ["Lo so, lo so…", "*Tieni!*"], 2.3), ("dolcetti", "P", ["Caramelle!", "*E poi…*"], 1.9), ("carbone", "P", ["*Carbone?!*"], 1.8), ("zucchero", "F", ["È di zucchero:", "*per gli errori*"], 2.3), ("giusto", "P", ["Allora", "*è giustissimo!*"], 1.9), ("mangio", "P", ["Però io…", "*non mangio*"], 2.0), ("uno", "F", ["Allora una", "*la prendo io!*"], 2.3),
@@ -23,7 +23,7 @@ def voce(t, chi):
     i = qui(t); return None if B[i][1] != chi or not B[i][2] else VV.bocca_testo(t - T0[i] - .12, testo_di(i), cps(i))
 def forza(t, chi): v = voce(t, chi); return v[0] if v else 0.
 # ---------- immagini ----------
-_a = {}
+_a, _sf = {}, {}
 def _im(n):
     if n not in _a:
         if len(_a) > 70: _a.pop(next(iter(_a)))
@@ -42,7 +42,7 @@ def notte_fonda(t):
     f = fondo_schermo((40, 16, 10), (70, 30, 24), (58, 28, 20)); r = random.Random(9)
     for k in range(46): x, y, q = r.randrange(CW), r.randrange(330), r.random(); cv2.circle(f, (x, y), 2 if q > .8 else 1, tuple(int(v * (.55 + .45 * math.sin(t * 2.2 + k))) for v in (230, 215, 200)), -1, cv2.LINE_AA)
     with Disegno(f) as c: col(c, "#FFE9B0"); ovale(c, 742, 118, 50, 50); c.fill(); col(c, "#1A1234"); ovale(c, 720, 106, 44, 46); c.fill()
-    etic(f, "02:47" if t % 1 < .5 else "02 47", CW / 2 - 20, 232, 180, 1, BIANCO, 900); etic(f, "6 gennaio", CW / 2, 420, 64, 1, "#FFD95A", 900); return f
+    etic(f, "02:47" if t % 1 < .5 else "02 47", CW / 2 - 20, 150, 140, 1, BIANCO, 900); etic(f, "6 gennaio", CW / 2, 268, 62, 1, "#FFD95A", 900); return f
 def carta_(c, x, y, w, h, q, bordo, fo="#13203E", sp=5): c.save(); c.translate(x + w / 2, y + h / 2); c.scale(max(q, .01), max(q, .01)); rett(c, -w / 2, -h / 2, w, h, 26); col(c, fo); c.fill_preserve(); col(c, bordo); c.set_line_width(sp); c.stroke(); c.restore()
 def risposte(t):
     f = fondo_schermo(); a, b = T["due"], T["sceglie"]; q = eo(prog(t, a + .05, .3)); sc = eo(prog(t, b + .75, .3)); X = (46, 462)
@@ -57,10 +57,10 @@ def risposte(t):
     if t > b + .1:      # la mano della persona arriva e sceglie
         u = eio(prog(t, b + .1, .6)); pr = math.sin(math.pi * prog(t, b + .68, .2)); x, y = 700 - 380 * u, 520 - 110 * u; s_ = 1 - .12 * pr
         for k, n in ((0, "caramella"), (1, "carbone")): v = back(prog(t, b + 1.05 + .3 * k, .4), 1.5); metti(f, n, X[k] + 194, 404, .27 * v, 0) if v > .05 else None
-        with Disegno(f) as c: L.omino(c, x + 40, y + 60, .55 * s_, "#7CC4FF") if t < b + 1.0 else L.omino(c, 448, 480, .55, "#7CC4FF")
+        with Disegno(f) as c: L.omino(c, x + 40, y + 60, .55 * s_, "#7CC4FF") if t < b + 1.0 else L.omino(c, 448, 480, .55, "#7CC4FF") if t < T["dolci"] - .02 else None
     return f
 def impara(t):
-    f = fondo_schermo((36, 18, 60), (58, 34, 96), (50, 28, 82)); a = T["impara"]; q = eo(prog(t, a, .35))
+    f = fondo_schermo((64, 22, 34), (112, 44, 62), (92, 38, 52)); a = T["impara"]; q = eo(prog(t, a, .35))
     for k in range(16):       # scelte che arrivano a Pix
         u = (t - a - .05 - .17 * k) / .75
         if 0 < u < 1: e = u * u * (3 - 2 * u); y0 = 130 + 97 * (k * 7 % 4); metti(f, "carbone" if k % 3 == 1 else "caramella", -30 + 330 * e, y0 + (290 - y0) * e - 40 * math.sin(math.pi * e), .17 * (1 - .55 * max(0, e - .6) / .4), 200 * u)
@@ -83,7 +83,7 @@ def bravo(t):
 def epifania(t):
     f = fondo_schermo((52, 20, 48), (88, 40, 80), (72, 32, 66)); a = T["tieni"]; r = random.Random(4)
     for k in range(12): x = 60 + 72 * k + r.uniform(-14, 14); v = 90 + 60 * r.random(); y = ((t - a) * v + r.random() * 700) % 700 - 70; metti(f, ("caramella", "caramella", "carbone")[k % 3], x, y, .13 + .05 * r.random(), 60 * t * (1 if k % 2 else -1) + 40 * k)
-    etic(f, "Buona", CW / 2, 200, 104, 1, BIANCO, 900); etic(f, "Epifania!", CW / 2, 330, 140, 1, "#FFD95A", 900); return f
+    etic(f, "Buona", CW / 2, 200, 104, eo(prog(t, g("ciao", .3), .3)) * (1 - prog(t, T["vola"] - .15, .15)), BIANCO, 900); etic(f, "Epifania!", CW / 2, 330, 140, eo(prog(t, g("ciao", .5), .3)) * (1 - prog(t, T["vola"] - .15, .15)), "#FFD95A", 900); return f
 def schermo(t): return next(h for a, h in ((T["due"], notte_fonda), (T["impara"], risposte), (T["sbagli"], impara), (T["tieni"], bravo), (1e9, epifania)) if t < a)(t)
 def stanza(sc, nome="studio_ladro"): f = scena(nome, sc); metti(f, "festone", 540, 1262, 1.0); return f
 # ---------- sguardo ----------
@@ -103,8 +103,8 @@ def mettimano(f, n, fase, x, y, sc=.8, ang=0., lato=1, lum=None):
     sh = cv2.resize(o[..., 3], (W // 4, H // 4), interpolation=cv2.INTER_AREA); sh = cv2.resize(cv2.GaussianBlur(np.roll(np.roll(sh, 7, 0), -5, 1), (0, 0), 9), (W, H)); om = np.zeros_like(o); om[..., 3] = sh; sopra(f, om, 0, 0, .28); sopra(f, o, 0, 0); return M_[:, :2] @ np.array(FIAMMA, float) + M_[:, 2]
 MANI_ = [(g("urlo", .02), g("quale", .1), "aperta", 1, (985, 1240), .74, 18, "trema", 9, 46), (g("urlo", .05), g("quale", .14), "aperta", -1, (95, 1250), .74, -18, "trema", 9, 43), (g("quale", .15), g("quale", 1.0), "indice", 1, (830, 1240), .78, -6, "nega", 14, 11), (g("quale", 1.02), g("quale", 2.12), "palmo", -1, (215, 1280), .78, -6, "batti", 12, 6),
  (g("sveglio", .08), g("sveglio", 1.6), "indice", 1, (815, 1235), .78, -8, "punta", 15, 8), (g("bravo", .3), g("bravo", 1.98), "indice", 1, (820, 1225), .78, -4, "nega", 11, 7), (g("come", .06), g("come", 1.25), "palmo", 1, (870, 1275), .78, 6, "batti", 12, 6), (g("come", .12), g("come", 1.28), "palmo", -1, (205, 1285), .78, -6, "batti", 12, 5.7),
- (g("dolci", .1), g("dolci", 2.1), "dolce", 1, (800, 1240), .80, 0, "batti", 10, 6), (g("sbagli", .1), g("sbagli", 1.7), "indice", 1, (815, 1235), .78, -8, "punta", 15, 8), (g("zucchero", .15), g("zucchero", 2.2), "indice", -1, (235, 1235), .78, 8, "punta", 12, 7),
- (g("uno", .15), g("uno", 2.25), "dolce", 1, (800, 1190), .82, 0, "batti", 11, 6), (g("ciao", .1), g("ciao", 2.12), "aperta", 1, (850, 1225), .78, 4, "saluta", 11, 9.5)]
+ (g("dolci", .1), g("dolci", 2.1), "dolce", 1, (865, 1250), .80, 0, "batti", 10, 6), (g("sbagli", .1), g("sbagli", 1.7), "indice", 1, (815, 1235), .78, -8, "punta", 15, 8), (g("zucchero", .15), g("zucchero", 2.2), "indice", -1, (205, 1300), .78, 8, "punta", 12, 7),
+ (g("uno", .15), g("uno", 2.25), "dolce", 1, (905, 1215), .82, 0, "batti", 11, 6), (g("ciao", .1), g("ciao", 2.12), "aperta", 1, (905, 1235), .78, 4, "saluta", 11, 9.5)]
 def entra(t, a, b, l, x, y, an):
     e, us = prog(t, a, .42), prog(t, b - .30, .30); q = eo(e) + .035 * math.sin(math.pi * prog(t, a + .30, .35)) - eio(us); return x + (l * 230 * (1 - q) ** 1.3 if q < 1 else 0), y + 1080 * (1 - q), an + l * 26 * (1 - min(1, eo(prog(t, a, .55)))) + l * 14 * us, q, us
 def mani(f, t, lum, C):
@@ -120,12 +120,12 @@ def mani(f, t, lum, C):
 def calze(f, t, lum, C):
     """la calza in mano alla Befana: al buio, poi la porge a Pix"""
     a, b = g("calza", .05), g("urlo", .30)
-    if a <= t <= b: x, y, an, q, us = entra(t, a, b, 1, 850, 1130, 0); mettimano(f, "calza", 6, x + 6 * VV.rumore(t, 8), y + 7 * VV.rumore(t, 10) + 8 * math.sin(t * 4), .80, an + 1.5 * math.sin(t * 2.6), 1, lum)
+    if a <= t <= b: x, y, an, q, us = entra(t, a, b, 1, 920, 1165, 0); mettimano(f, "calza", 6, x + 6 * VV.rumore(t, 8), y + 7 * VV.rumore(t, 10) + 8 * math.sin(t * 4), .80, an + 1.5 * math.sin(t * 2.6), 1, lum)
     a = g("tieni", .25)
-    if a <= t < DATO: x, y, an, q, us = entra(t, a, 99, 1, 850, 1120, 0); p = eio(prog(t, g("tieni", 1.15), .85)); mettimano(f, "calza", 6, x + 5 * VV.rumore(t, 8) - 5 * p, y + 6 * VV.rumore(t, 10) - 55 * p, .80 - .22 * p, an + 2 * math.sin(t * 3) * (1 - p), 1, lum)
+    if a <= t < DATO: x, y, an, q, us = entra(t, a, 99, 1, 950, 1130, 0); p = eio(prog(t, g("tieni", 1.15), .85)); mettimano(f, "calza", 6, x + 5 * VV.rumore(t, 8) + 50 * p, y + 6 * VV.rumore(t, 10) - 85 * p, .80 - .22 * p, an + 2 * math.sin(t * 3) * (1 - p), 1, lum)
 def lanterna(t, C):
     """posizione della mano sinistra con la lanterna"""
-    a, b = .15, g("urlo", .30); x, y, an, q, us = entra(t, a, b, -1, 262, 1165, 0); x += 7 * VV.rumore(t, 41, 1.1) + 46 * (eio(prog(t, g("piano", .1), .6)) - eio(prog(t, g("piano", .9), .7))) + 40 * eio(prog(t, g("calza", .2), .6)); y += 8 * VV.rumore(t, 42, 1.) - 60 * eio(prog(t, VIA, .6)) + 60 * settle(t, VIA, 1, 1.9, 5); return x, y, .80, an + 3.0 * math.sin(t * 3.4) * math.exp(-.25 * max(0, t - VIA) % 3), q
+    a, b = -.6, g("urlo", .30); x, y, an, q, us = entra(t, a, b, -1, 262, 1165, 0); x += 7 * VV.rumore(t, 41, 1.1) + 46 * (eio(prog(t, g("piano", .1), .6)) - eio(prog(t, g("piano", .9), .7))) - 62 * eio(prog(t, g("calza", .1), .6)); y += 95 * eio(prog(t, g("calza", .1), .6)) + 8 * VV.rumore(t, 42, 1.) - 60 * eio(prog(t, VIA, .6)) + 60 * settle(t, VIA, 1, 1.9, 5); return x, y, .80, an + 2.6 * math.sin(t * 3.4) + 7 * settle(t, VIA, 1, 1.1, 1.6), q
 # ---------- luci ----------
 def buio(f, t, C, pp, k, lamp):
     """luna dalla finestra e luce calda della lanterna, che trema appena"""
@@ -184,7 +184,7 @@ def finestra(f, t):
     o = cv2.warpAffine(im, M_, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); sopra(f, np.dstack([np.minimum(np.clip(o[..., :3] * np.array(LUF), 0, 255), o[..., 3:]).astype(np.uint8), o[..., 3]]), 0, 0)
 LUF = (1.12, 1.0, .95)
 def volo(t):
-    i = min(102, max(0, t * FPS)); k = int(round(i)); im = _im(f"volo/{k:03d}")[..., :3]; f = cv2.resize(im, (W, H), interpolation=cv2.INTER_CUBIC); return f
+    i = min(102, max(0, t * FPS)); k = int(round(i)); im = _im(f"befana/volo/{k:03d}")[..., :3]; f = cv2.resize(im, (W, H), interpolation=cv2.INTER_CUBIC); return f
 def interno(t):
     C, ro = cam(t); z, cx, cy, sx, sy = C; li = acceso(t); sc = schermo(t) if li > 0 else np.zeros((CH, CW, 3), np.uint8) + np.uint8([34, 22, 18]); f = stanza((sc * min(1, li * 1.2)).astype(np.uint8) if 0 < li < 1 else sc); f = affine(f, C, max(0, 6.0 * (z - 1.22))); pp = posa(t); s0 = pp["s"]; pp.update(x=(CX - cx) * z + sx, terra=(TER - cy) * z + sy, s=s0 * z, alto=pp["alto"] * z)
     con_doni(f, t, pp, lambda: scrivania(f, pp["x"], (TER - cy) * z + sy, SPV * z)); lum = None; al = None; la = None

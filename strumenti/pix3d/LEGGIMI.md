@@ -50,3 +50,4 @@ Pix 3D è già renderizzato in `libreria/`. Ogni settimana **non serve Blender**
 - Per far parlare Pix con la bocca che segue le lettere: `stato["parla"] = bocca_testo(secondi, battuta)`. Almeno 5-6 espressioni diverse per reel, ognuna legata a cio' che si dice.
 - `mani3d.py`: mani guantate realistiche (modello MIT, Copyright (c) 2019 Amazon), pose in `libreria/pov2/`. `finestra3d.py`, `ante_dentro.py`: finestra che si apre. Esempio: `reel_ladro2.py` (pillola: inizio 70.2, Y 556).
 - Dialoghi: ogni battuta deve nascere da quella prima.
+- Befana (Epifania): `befana3d.py` crea i pezzi (mani di lana, scopa, lanterna, calza, carbone, volo sul paese) in `libreria/befana/`; `reel_befana.py` e' la scenetta in prima persona (pillola «Commenta PIX»: inizio 62.7, Y 556). Le mani e la lanterna non devono coprire gli occhi di Pix quando si svegliano.
